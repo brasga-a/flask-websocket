@@ -5,7 +5,7 @@ class Pix:
   def __init__(self):
     pass
 
-  def create_payment(self):
+  def create_payment(self, dir=""):
     # create the payment in financial institution
     bank_payment_id = uuid.uuid7()
     
@@ -14,7 +14,7 @@ class Pix:
 
     # copy paste
     qr_code_image = qrcode.make(hash_payment)
-    qr_code_image.save(f"static/images/qr_code_payment_{bank_payment_id}.png")
+    qr_code_image.save(f"{dir}static/images/qr_code_payment_{bank_payment_id}.png")
 
     return {
       "bank_payment_id": str(bank_payment_id),

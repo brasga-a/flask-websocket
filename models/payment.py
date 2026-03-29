@@ -1,5 +1,6 @@
 from repository.database import db
 
+
 class Payment(db.Model):
   id = db.Column(db.Integer, primary_key=True)
   value = db.Column(db.Float)
